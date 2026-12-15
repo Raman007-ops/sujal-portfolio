@@ -1,0 +1,62 @@
+/* Global Styles & CSS Variables */
+:root {
+  --bg-main: #0E0E0E;
+  --bg-surface: #161616;
+  --border-color: #2A2A2A;
+  --accent-red: #D2191F;
+  --accent-hover: #B01419;
+  --text-primary: #F2F2F2;
+  --text-secondary: #9A9A9A;
+  --font-display: 'Anton', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', sans-serif;
+  --max-width: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Typography Helpers */
+.font-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}

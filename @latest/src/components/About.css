@@ -1,0 +1,78 @@
+.about-section {
+  padding: 6rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.section-number {
+  color: var(--accent-red);
+  font-size: 14px;
+}
+
+.section-divider {
+  width: 2rem;
+  height: 1px;
+  background-color: var(--border-color);
+}
+
+.section-title {
+  font-size: 2.25rem;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+@media (min-width: 992px) {
+  .about-grid {
+    grid-template-columns: 8fr 4fr;
+  }
+}
+
+.about-paragraph {
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.about-focus-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.focus-heading {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.focus-tag-row {
+  border: 1px solid var(--border-color);
+  padding: 0.75rem 1rem;
+  font-size: 12px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color 0.2s ease;
+}
+
+.focus-tag-row:hover {
+  border-color: var(--accent-red);
+}
+
+.focus-slash {
+  color: var(--accent-red);
+}

@@ -1,0 +1,80 @@
+.education-section {
+  padding: 6rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.education-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  padding: 2.5rem;
+}
+
+.edu-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .edu-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.edu-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.edu-school {
+  font-size: 12px;
+  color: var(--accent-red);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.edu-degree {
+  font-size: 1.875rem;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.edu-focus {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  max-width: 36rem;
+  line-height: 1.6;
+}
+
+.edu-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .edu-meta {
+    align-items: flex-end;
+    border-top: none;
+    padding-top: 0;
+  }
+}
+
+.edu-date {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.edu-gpa {
+  font-size: 12px;
+  color: var(--accent-red);
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  padding: 0.25rem 0.75rem;
+  display: inline-block;
+}

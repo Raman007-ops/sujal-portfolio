@@ -1,0 +1,143 @@
+.experience-section {
+  padding: 6rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 992px) {
+  .experience-grid {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+.experience-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.experience-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+}
+
+.exp-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+@media (min-width: 640px) {
+  .exp-card-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.exp-title {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+}
+
+.exp-company {
+  font-size: 12px;
+  color: var(--accent-red);
+}
+
+.exp-date {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.exp-bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.exp-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.bullet-arrow {
+  color: var(--accent-red);
+  margin-top: 2px;
+}
+
+.methodology-sidebar {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.methodology-title {
+  font-size: 12px;
+  color: var(--accent-red);
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.methodology-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.methodology-step-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.step-badge {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--accent-red);
+  flex-shrink: 0;
+}
+
+.step-name {
+  font-size: 12px;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.step-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.methodology-footer {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.methodology-footer-text {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
