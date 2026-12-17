@@ -7,10 +7,36 @@
   --accent-hover: #B01419;
   --text-primary: #F2F2F2;
   --text-secondary: #9A9A9A;
-  --font-display: 'Anton', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-  --font-sans: 'Inter', sans-serif;
   --max-width: 1200px;
+}
+
+/* Font Loading */
+@font-face {
+  font-family: 'Hoshiko Satsuki';
+  font-display: swap;
+  src: url('../assets/fonts/Hoshiko Satsuki.ttf') format('truetype');
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: 'Basketball';
+  font-display: swap;
+  src: url('../assets/fonts/Basketball.otf') format('opentype');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Cinzel';
+  font-display: swap;
+  src: url('../assets/fonts/Cinzel-Regular.otf') format('opentype');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Cinzel';
+  font-display: swap;
+  src: url('../assets/fonts/Cinzel-Bold.otf') format('opentype');
+  font-weight: 700;
 }
 
 * {
@@ -22,7 +48,7 @@
 body {
   background-color: var(--bg-main);
   color: var(--text-primary);
-  font-family: var(--font-sans);
+  font-family: 'Cinzel', var(--font-sans);
   line-height: 1.6;
   overflow-x: hidden;
 }
@@ -45,7 +71,7 @@ button {
 
 /* Typography Helpers */
 .font-display {
-  font-family: var(--font-display);
+  font-family: 'Basketball', 'Hoshiko Satsuki', 'Anton', sans-serif;
   text-transform: uppercase;
 }
 

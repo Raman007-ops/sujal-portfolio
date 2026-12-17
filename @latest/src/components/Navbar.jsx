@@ -35,23 +35,23 @@ const Navbar = () => {
               {item.name}
             </a>
           ))}
-          <div className="status-badge-container">
-            <div className="status-dot"></div>
-            <span className="font-mono-tech status-text">
-              {content.header.statusTag}
-            </span>
-          </div>
+
         </div>
 
-        {/* Mobile Toggle */}
-        <button
-          className="mobile-toggle"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Availability as plain text */}
+        <span className="font-mono-tech navbar-availability">
+          {content.header.availability}
+        </span>
       </div>
+
+      {/* Mobile Toggle */}
+      <button
+        className="mobile-toggle"
+        onClick={() => setIsOpen(!isOpen)}
+        aria-label="Toggle menu"
+      >
+        {isOpen ? <X size={24} /> : <Menu size={24} />}
+      </button>
 
       {/* Mobile Menu Overlay */}
       <div className={`mobile-overlay ${isOpen ? 'open' : ''}`}>
@@ -66,12 +66,9 @@ const Navbar = () => {
               {item.name}
             </a>
           ))}
-          <div className="mobile-status-container">
-            <div className="status-dot"></div>
-            <span className="font-mono-tech mobile-status-text">
-              {content.header.statusTag}
-            </span>
-          </div>
+          <span className="font-mono-tech mobile-status-text">
+            {content.header.availability}
+          </span>
         </div>
       </div>
     </nav>

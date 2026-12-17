@@ -217,6 +217,7 @@
 .success-title {
   font-size: 1.5rem;
   color: var(--text-primary);
+  font-family: 'Basketball', 'Hoshiko Satsuki', 'Anton', sans-serif;
 }
 
 .success-desc {

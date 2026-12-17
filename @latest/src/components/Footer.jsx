@@ -1,6 +1,6 @@
 import React from 'react';
 import { content } from '../data/content';
-import { Globe, Mail, ArrowUpRight } from 'lucide-react';
+import { Globe, Mail } from 'lucide-react';
 import './Footer.css';
 
 const Footer = () => {
@@ -13,7 +13,7 @@ const Footer = () => {
           <div className="footer-left font-mono-tech">
             <span>{footer.copyright}</span>
             <span className="footer-dot"></span>
-            <span>Cybersecurity · Kolkata</span>
+            <span>Cybersecurity, Kolkata</span>
           </div>
 
           <div className="footer-right">
@@ -35,8 +35,7 @@ const Footer = () => {
               href="#"
               className="footer-back-to-top"
             >
-              <span className="font-mono-tech back-to-top-text">Back to top</span>
-              <ArrowUpRight size={14} />
+              <span className="back-to-top-text">Back to top</span>
             </a>
           </div>
         </div>

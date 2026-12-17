@@ -14,8 +14,8 @@ function App() {
   return (
     <>
       <Navbar />
+      <Hero />
       <main className="container">
-        <Hero />
         <About />
         <Experience />
         <Projects />

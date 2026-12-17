@@ -1,0 +1,13 @@
+.scroll-reveal {
+  width: 100%;
+}
+
+.scroll-reveal-text {
+  display: block;
+  width: 100%;
+}
+
+.scroll-reveal-word,
+.scroll-reveal-piece {
+  display: inline-block;
+}

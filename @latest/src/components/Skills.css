@@ -24,6 +24,7 @@
   color: var(--accent-red);
   margin-bottom: 1.5rem;
   letter-spacing: 0.1em;
+  font-family: 'Basketball', 'Hoshiko Satsuki', 'Anton', sans-serif;
 }
 
 .skill-tags-wrapper {

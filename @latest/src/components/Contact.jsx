@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { content } from '../data/content';
-import { Mail, Phone, Globe, MapPin, Send, AlertCircle, CheckCircle } from 'lucide-react';
+import SpecularButton from '../component/SpecularButton';
+import { Mail, Phone, Globe, AlertCircle, CheckCircle } from 'lucide-react';
+import ScrollReveal from '../component/ScrollReveal';
 import './Contact.css';
 
 const Contact = () => {
@@ -59,171 +61,192 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="contact-section">
-      <div className="container">
-        <div className="contact-grid">
-          {/* Contact Info */}
-          <div className="contact-info-col">
-            <div>
-              <div className="section-header">
-                <span className="font-mono-tech section-number">{contact.number}</span>
-                <span className="section-divider"></span>
-                <h2 className="font-display section-title">{contact.title}</h2>
-              </div>
+    <ScrollReveal
+      mode="enter"
+      effect="rise"
+      stagger={0.05}
+      duration={0.8}
+      baseOpacity={0}
+      baseRotation={0}
+      blurStrength={0}
+      enableBlur={false}
+    >
+      <section id="contact" className="contact-section">
+        <div className="container">
+          <div className="contact-grid">
+            {/* Contact Info */}
+            <div className="contact-info-col">
+              <div>
+                <div className="section-header">
+                  <span className="section-divider"></span>
+                  <h2 className="font-display section-title">{contact.title}</h2>
+                </div>
 
-              <p className="contact-tagline">
-                {contact.tagline}
-              </p>
-
-              <div className="contact-links-list">
-                {[
-                  { icon: Mail, label: contact.email, href: `mailto:${contact.email}` },
-                  { icon: Phone, label: contact.phone, href: `tel:${contact.phone.replace(/\s+/g, '')}` },
-                  { icon: Globe, label: contact.linkedin, href: `https://${contact.linkedin}` },
-                ].map((item, idx) => (
-                  <a key={idx} href={item.href} className="contact-link-row">
-                    <item.icon size={20} className="contact-icon" />
-                    <span className="font-mono-tech contact-link-label">{item.label}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div className="contact-back-top">
-              <a href="#" className="font-mono-tech back-top-link">BACK TO TOP ↑</a>
-            </div>
-          </div>
-
-          {/* Contact Form */}
-          <div className="contact-form-wrapper">
-            {submitStatus === 'success' ? (
-              <div className="success-state">
-                <CheckCircle size={48} className="success-icon" />
-                <h3 className="font-display success-title">Message Sent</h3>
-                <p className="success-desc">
-                  Thank you for reaching out. I'll get back to you shortly.
+                <p className="contact-tagline">
+                  {contact.tagline}
                 </p>
-                <button
-                  onClick={() => setSubmitStatus(null)}
-                  className="font-mono-tech reset-form-btn"
-                >
-                  Send another message
-                </button>
+
+                <div className="contact-links-list">
+                  {[
+                    { icon: Mail, label: contact.email, href: `mailto:${contact.email}` },
+                    { icon: Phone, label: contact.phone, href: `tel:${contact.phone.replace(/\s+/g, '')}` },
+                    { icon: Globe, label: contact.linkedin, href: `https://${contact.linkedin}` },
+                  ].map((item, idx) => (
+                    <a key={idx} href={item.href} className="contact-link-row">
+                      <item.icon size={20} className="contact-icon" />
+                      <span className="contact-link-label">{item.label}</span>
+                    </a>
+                  ))}
+                </div>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="form-container">
-                {submitStatus === 'error' && (
-                  <div className="error-alert">
-                    <AlertCircle size={20} className="error-alert-icon" />
-                    <div>
-                      <h4 className="font-mono-tech error-alert-title">Submission failed</h4>
-                      <p className="error-alert-desc">
-                        There was an error sending your message. Please try again or contact me directly via email.
-                      </p>
-                    </div>
-                  </div>
-                )}
 
-                <div className="form-group">
-                  <label htmlFor="name" className="font-mono-tech form-label">
-                    Full Name <span className="req-star">*</span>
-                  </label>
-                  <input
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="font-mono-tech form-input"
-                    placeholder="e.g. Hiring Manager"
-                    required
-                  />
-                  {errors.name && (
-                    <span className="font-mono-tech field-error">{errors.name}</span>
-                  )}
-                </div>
+              <div className="contact-back-top">
+                <a href="#" className="back-top-link">Back to top</a>
+              </div>
+            </div>
 
-                <div className="form-group">
-                  <label htmlFor="email" className="font-mono-tech form-label">
-                    Email Address <span className="req-star">*</span>
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="font-mono-tech form-input"
-                    placeholder="name@company.com"
-                    required
-                  />
-                  {errors.email && (
-                    <span className="font-mono-tech field-error">{errors.email}</span>
-                  )}
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="subject" className="font-mono-tech form-label">
-                    Subject <span className="req-star">*</span>
-                  </label>
-                  <select
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    className="font-mono-tech form-input form-select"
-                    required
+            {/* Contact Form */}
+            <div className="contact-form-wrapper">
+              {submitStatus === 'success' ? (
+                <div className="success-state">
+                  <CheckCircle size={48} className="success-icon" />
+                  <h3 className="font-display success-title">Message Sent</h3>
+                  <p className="success-desc">
+                    Thank you for reaching out. I'll get back to you shortly.
+                  </p>
+                  <button
+                    onClick={() => setSubmitStatus(null)}
+                    className="reset-form-btn"
                   >
-                    <option value="">Select a topic</option>
-                    {subjectOptions.map((opt) => (
-                      <option key={opt} value={opt}>{opt}</option>
-                    ))}
-                  </select>
-                  {errors.subject && (
-                    <span className="font-mono-tech field-error">{errors.subject}</span>
-                  )}
+                    Send another message
+                  </button>
                 </div>
-
-                <div className="form-group">
-                  <label htmlFor="message" className="font-mono-tech form-label">
-                    Message <span className="req-star">*</span>
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    rows={5}
-                    className="font-mono-tech form-input form-textarea"
-                    placeholder="Tell me about your security needs..."
-                    required
-                  />
-                  {errors.message && (
-                    <span className="font-mono-tech field-error">{errors.message}</span>
+              ) : (
+                <form onSubmit={handleSubmit} className="form-container">
+                  {submitStatus === 'error' && (
+                    <div className="error-alert">
+                      <AlertCircle size={20} className="error-alert-icon" />
+                      <div>
+                        <h4 className="error-alert-title">Submission failed</h4>
+                        <p className="error-alert-desc">
+                          There was an error sending your message. Please try again or contact me directly via email.
+                        </p>
+                      </div>
+                    </div>
                   )}
-                </div>
 
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="font-mono-tech submit-btn"
-                >
-                  {submitting ? (
-                    <>
-                      <span className="spinner">⟳</span>
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      <Send size={16} /> Send Message
-                    </>
-                  )}
-                </button>
-              </form>
-            )}
+                  <div className="form-group">
+                    <label htmlFor="name" className="form-label">
+                      Full Name <span className="req-star">*</span>
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      className="form-input"
+                      placeholder="e.g. Hiring Manager"
+                      required
+                    />
+                    {errors.name && (
+                      <span className="field-error">{errors.name}</span>
+                    )}
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="email" className="form-label">
+                      Email Address <span className="req-star">*</span>
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      className="form-input"
+                      placeholder="name@company.com"
+                      required
+                    />
+                    {errors.email && (
+                      <span className="field-error">{errors.email}</span>
+                    )}
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="subject" className="form-label">
+                      Subject <span className="req-star">*</span>
+                    </label>
+                    <select
+                      id="subject"
+                      name="subject"
+                      value={formData.subject}
+                      onChange={handleChange}
+                      className="form-input form-select"
+                      required
+                    >
+                      <option value="">Select a topic</option>
+                      {subjectOptions.map((opt) => (
+                        <option key={opt} value={opt}>{opt}</option>
+                      ))}
+                    </select>
+                    {errors.subject && (
+                      <span className="field-error">{errors.subject}</span>
+                    )}
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="message" className="form-label">
+                      Message <span className="req-star">*</span>
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      rows={5}
+                      className="form-input form-textarea"
+                      placeholder="Tell me about your security needs..."
+                      required
+                    />
+                    {errors.message && (
+                      <span className="field-error">{errors.message}</span>
+                    )}
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="submit-btn"
+                  >
+                    {submitting ? (
+                      <>
+                        <span className="spinner">⟳</span>
+                        Sending...
+                      </>
+                    ) : (
+                      'Send Message'
+                    )}
+                  </button>
+                  <SpecularButton
+                    size="sm"
+                    tint="#D2191F"
+                    tintOpacity={0.04}
+                    textColor="#FFFFFF"
+                    lineColor="#D2191F"
+                    baseColor="#525252"
+                    intensity={1}
+                    onClick={() => window.location.hash = '#contact'}
+                    style={{ marginTop: '1.5rem', width: 'auto' }}
+                  >
+                    Connect on LinkedIn
+                  </SpecularButton>
+                </form>
+              )}
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </ScrollReveal>
   );
 };
 

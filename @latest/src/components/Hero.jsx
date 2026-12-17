@@ -1,6 +1,5 @@
 import React from 'react';
 import { content } from '../data/content';
-import { MapPin, Mail, Phone, ArrowDownRight } from 'lucide-react';
 import ShapeGrid from '../component/ShapeGrid.jsx';
 import './Hero.css';
 
@@ -9,91 +8,58 @@ const Hero = () => {
 
   return (
     <section className="hero-section">
+      {/* Background Grid */}
       <div className="hero-bg-canvas">
         <ShapeGrid
           shape="square"
-          cellSize={40}
+          cellSize={60}
           lineWidth={1}
           direction="diagonal"
-          speed={0.5}
-          lineColor="#2a2734"
-          hoverColor="#D2191F"
-          opacity={0.3}
+          speed={0.3}
+          lineColor="#1a1a1a"
+          hoverColor="#333"
+          opacity={0.5}
         />
       </div>
 
-      {/* Background Typography */}
-      <div className="hero-bg-text-wrapper">
-        <h2 className="font-display hero-bg-text">
-          CYBERSECURITY
-        </h2>
+      {/* Monumental Name */}
+      <h1 className="hero-name-monumental">
+        <span className="line-1">SUJAL</span>
+        <span className="line-2">BAKULI</span>
+      </h1>
+
+      {/* Portrait Slot */}
+      <div className="hero-portrait-slot">
+        <img src="/src/assets/Hero.jpg" alt="Sujal Bakuli" className="hero-portrait-img" />
       </div>
 
-      <div className="container hero-container">
-        <div className="hero-grid">
-          <div className="hero-content">
-            <span className="font-mono-tech hero-label">
-              <span className="hero-label-line"></span>
-              {hero.label}
-            </span>
+      {/* Corner Specs */}
+      <div className="corner-spec top-left">
+        <span className="spec-label">Focus</span>
+        <span className="spec-value">SOC Monitoring, VAPT</span>
+      </div>
+      <div className="corner-spec top-right">
+        <span className="spec-label">Location</span>
+        <span className="spec-value">[TODO: confirm] city, india</span>
+      </div>
+      <div className="corner-spec bottom-left">
+        <span className="spec-label">Status</span>
+        <span className="spec-value">[TODO: confirm] availability</span>
+      </div>
+      <div className="corner-spec bottom-right">
+        <span className="spec-label">Contact</span>
+        <span className="spec-value">sujalbakuli14@gmail.com</span>
+      </div>
 
-            <h1 className="font-display hero-title">
-              {hero.name.split(' ').map((word, i) => (
-                <span key={i} className="hero-title-word">{word}</span>
-              ))}
-            </h1>
-
-            <p className="font-display hero-subtitle">
-              {hero.subtitle}
-            </p>
-
-            <p className="hero-intro">
-              {hero.intro}
-            </p>
-
-            <div className="hero-buttons">
-              <a
-                href={hero.buttons.primary.href}
-                className="btn-primary"
-              >
-                {hero.buttons.primary.text}
-                <ArrowDownRight size={18} />
-              </a>
-              <a
-                href={hero.buttons.secondary.href}
-                className="btn-secondary"
-              >
-                {hero.buttons.secondary.text}
-              </a>
-            </div>
-
-            <div className="hero-meta">
-              <div className="hero-meta-item">
-                <MapPin size={14} className="icon-red" />
-                {hero.location}
-              </div>
-              <div className="hero-meta-dot"></div>
-              <a href={`mailto:${hero.email}`} className="hero-meta-link">
-                <Mail size={14} className="icon-red" />
-                {hero.email}
-              </a>
-              <div className="hero-meta-dot"></div>
-              <a href={`tel:${hero.phone.replace(/\s+/g, '')}`} className="hero-meta-link">
-                <Phone size={14} className="icon-red" />
-                {hero.phone}
-              </a>
-            </div>
-          </div>
-
-          <div className="hero-image-col">
-            <div className="hero-portrait-card">
-              <div className="hero-portrait-frame"></div>
-              <div className="hero-portrait-box">
-                <span className="font-mono-tech hero-placeholder-text">PORTRAIT PLACEHOLDER</span>
-              </div>
-            </div>
-          </div>
+      {/* Frosted Glass Dock */}
+      <div className="hero-dock">
+        <div className="dock-identity">
+          <span className="dock-name">Sujal Bakuli</span>
+          <span className="dock-role">Cybersecurity Enthusiast</span>
         </div>
+        <a href="#projects" className="dock-cta">
+          View Projects ↗
+        </a>
       </div>
     </section>
   );

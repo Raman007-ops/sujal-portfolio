@@ -1,6 +1,7 @@
 import React from 'react';
 import { content } from '../data/content';
 import { ShieldCheck, Terminal, Search, Lock } from 'lucide-react';
+import SpecularButton from '../component/SpecularButton';
 import './Experience.css';
 
 const Experience = () => {
@@ -17,7 +18,6 @@ const Experience = () => {
     <section id="experience" className="experience-section">
       <div className="container">
         <div className="section-header">
-          <span className="font-mono-tech section-number">{experience.number}</span>
           <span className="section-divider"></span>
           <h2 className="font-display section-title">{experience.title}</h2>
         </div>
@@ -38,7 +38,6 @@ const Experience = () => {
                 <ul className="exp-bullet-list">
                   {item.bullets.map((bullet, i) => (
                     <li key={i} className="exp-bullet-item">
-                      <span className="bullet-arrow font-mono-tech">&gt;</span>
                       <span>{bullet}</span>
                     </li>
                   ))}
@@ -70,11 +69,24 @@ const Experience = () => {
 
             <div className="methodology-footer">
               <p className="font-mono-tech methodology-footer-text">
-                FOCUS: Defensible Security · Risk Mitigation · Actionable Triage
+                Focus: defensible security, risk mitigation, actionable triage
               </p>
             </div>
           </div>
         </div>
+
+        <SpecularButton
+          size="sm"
+          tint="#D2191F"
+          tintOpacity={0.04}
+          textColor="#FFFFFF"
+          lineColor="#D2191F"
+          baseColor="#525252"
+          intensity={1}
+          style={{ marginTop: '2rem', width: 'auto' }}
+        >
+          VAPT Inquiry
+        </SpecularButton>
       </div>
     </section>
   );

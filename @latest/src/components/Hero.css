@@ -1,248 +1,123 @@
 .hero-section {
   position: relative;
-  min-height: 100vh;
-  padding-top: 8rem;
-  padding-bottom: 5rem;
-  display: flex;
-  align-items: center;
+  min-height: 100svh;
+  height: 100vh;
+  width: 100%;
+  background: #0a0a0a;
+  color: #ffffff;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .hero-bg-canvas {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   z-index: 1;
-  pointer-events: auto;
 }
 
-.hero-bg-canvas .shape-grid {
-  width: 100%;
-  height: 100%;
+/* 1. Monumental Type */
+.hero-name-monumental {
+  position: relative;
+  margin: 0 4vw;
+  padding: 0;
+  font-family: sans-serif;
+  font-weight: 800;
+  line-height: 0.85;
+  text-transform: uppercase;
+  z-index: 10;
+  text-align: center;
 }
 
-.hero-bg-text-wrapper {
+.line-1, .line-2 {
+  display: block;
+  font-size: clamp(80px, 14vw, 260px);
+  letter-spacing: -0.02em;
+}
+
+/* 2. Cutout Slot */
+.hero-portrait-slot {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  pointer-events: none;
-  user-select: none;
-  width: 100%;
-  z-index: 2;
+  width: 45vw;
+  max-width: 550px;
+  height: 55vh;
+  z-index: 5;
+  filter: drop-shadow(10px 20px 20px rgba(0,0,0,0.5));
+  animation: float 7s ease-in-out infinite;
 }
 
-.hero-bg-text {
-  font-size: 15vw;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--accent-red);
-  opacity: 0.08;
-  white-space: nowrap;
-  text-align: center;
+@keyframes float {
+  0%, 100% { transform: translate(-50%, -50%); }
+  50% { transform: translate(-50%, -58%); }
 }
 
-.hero-container {
-  width: 100%;
-  position: relative;
-  z-index: 10;
-  pointer-events: none;
-}
-
-.hero-container * {
-  pointer-events: auto;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 3rem;
-  align-items: center;
-}
-
-@media (min-width: 992px) {
-  .hero-grid {
-    grid-template-columns: 8fr 4fr;
-  }
-}
-
-.hero-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.hero-label {
-  color: var(--accent-red);
-  margin-bottom: 1rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 12px;
-}
-
-.hero-label-line {
-  width: 2rem;
-  height: 1px;
-  background-color: var(--accent-red);
-}
-
-.hero-title {
-  font-size: clamp(3.5rem, 8vw, 7rem);
-  line-height: 0.95;
-  color: var(--text-primary);
-  margin-bottom: 1.5rem;
-}
-
-.hero-title-word {
-  display: block;
-}
-
-.hero-subtitle {
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
-  color: var(--accent-red);
-  margin-bottom: 1.5rem;
-  letter-spacing: 0.05em;
-}
-
-.hero-intro {
-  color: var(--text-secondary);
-  font-size: 1.125rem;
-  max-width: 36rem;
-  margin-bottom: 2.5rem;
-  line-height: 1.7;
-}
-
-.hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 3rem;
-}
-
-.btn-primary {
-  background-color: var(--accent-red);
-  color: #FFFFFF;
-  padding: 1rem 2rem;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: background-color 0.2s ease;
-}
-
-.btn-primary:hover {
-  background-color: var(--accent-hover);
-}
-
-.btn-secondary {
-  border: 1px solid var(--border-color);
-  color: var(--text-primary);
-  padding: 1rem 2rem;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  transition: all 0.2s ease;
-}
-
-.btn-secondary:hover {
-  border-color: var(--accent-red);
-  color: var(--accent-red);
-}
-
-.hero-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-@media (min-width: 768px) {
-  .hero-meta {
-    flex-direction: row;
-    align-items: center;
-    gap: 1.5rem;
-  }
-}
-
-.hero-meta-item,
-.hero-meta-link {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: color 0.2s ease;
-}
-
-.hero-meta-link:hover {
-  color: var(--text-primary);
-}
-
-.hero-meta-dot {
-  display: none;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background-color: var(--border-color);
-}
-
-@media (min-width: 768px) {
-  .hero-meta-dot {
-    display: block;
-  }
-}
-
-.icon-red {
-  color: var(--accent-red);
-}
-
-.hero-image-col {
-  display: none;
-}
-
-@media (min-width: 992px) {
-  .hero-image-col {
-    display: block;
-  }
-}
-
-.hero-portrait-card {
-  aspect-ratio: 4 / 5;
-  border: 1px solid var(--border-color);
-  position: relative;
-}
-
-.hero-portrait-frame {
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--accent-red);
-  transform: translate(16px, 16px);
-  z-index: -1;
-  transition: transform 0.4s ease;
-}
-
-.hero-portrait-card:hover .hero-portrait-frame {
-  transform: translate(8px, 8px);
-}
-
-.hero-portrait-box {
+.hero-portrait-img {
   width: 100%;
   height: 100%;
-  background-color: var(--bg-surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  object-fit: cover;
+  border-radius: 4px;
 }
 
-.hero-placeholder-text {
-  color: #333333;
+/* 4. Corner Specs */
+.corner-spec {
+  position: absolute;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #888;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.top-left { top: 30px; left: 30px; }
+.top-right { top: 30px; right: 30px; align-items: flex-end; }
+.bottom-left { bottom: 30px; left: 30px; }
+.bottom-right { bottom: 30px; right: 30px; align-items: flex-end; }
+
+.spec-label { color: #555; }
+.spec-value { color: #fff; margin-top: 4px; }
+
+/* 5. Frosted Glass Dock */
+.hero-dock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 24px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.dock-identity { display: flex; flex-direction: column; }
+.dock-name { font-size: 12px; font-weight: 600; }
+.dock-role { font-size: 10px; color: #aaa; }
+
+.dock-cta {
+  background: #fff;
+  color: #000;
+  padding: 8px 16px;
+  border-radius: 20px;
+  text-decoration: none;
   font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .line-1, .line-2 { font-size: clamp(50px, 20vw, 100px); }
+  .hero-portrait-slot { width: 250px; height: 300px; }
 }

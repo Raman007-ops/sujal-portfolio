@@ -26,6 +26,7 @@
   font-size: 1.75rem;
   letter-spacing: -0.05em;
   color: var(--text-primary);
+  font-family: 'Basketball', 'Hoshiko Satsuki', 'Anton', sans-serif;
 }
 
 .desktop-nav {
@@ -50,35 +51,18 @@
   color: var(--accent-red);
 }
 
-.status-badge-container {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding-left: 1rem;
-  border-left: 1px solid var(--border-color);
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--accent-red);
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-
-.status-text {
+.navbar-availability {
+  display: none;
   font-size: 10px;
-  color: var(--text-primary);
+  color: var(--text-secondary);
   letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .navbar-availability {
+    display: block;
+  }
 }
 
 .mobile-toggle {
@@ -126,17 +110,8 @@
   color: var(--accent-red);
 }
 
-.mobile-status-container {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--border-color);
-  width: 100%;
-  justify-content: center;
-}
-
 .mobile-status-text {
   font-size: 12px;
-  color: var(--text-primary);
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
 }

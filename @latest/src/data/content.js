@@ -9,12 +9,11 @@ export const content = {
       { name: "Certifications", href: "#certifications" },
       { name: "Contact", href: "#contact" },
     ],
-    statusTag: "AVAILABLE FOR OPPORTUNITIES",
+    availability: "Available for opportunities — June 2026",
   },
   hero: {
-    label: "CYBERSECURITY PROFESSIONAL",
     name: "SUJAL BAKULI",
-    subtitle: "SOC Monitoring · VAPT · GRC",
+    subtitle: "SOC Monitoring, VAPT, GRC",
     intro: "Cybersecurity graduate with a foundation in defensive monitoring, offensive security testing, and security governance.",
     buttons: {
       primary: { text: "View Projects", href: "#projects" },
@@ -26,13 +25,11 @@ export const content = {
     portraitPlaceholder: "/src/assets/portrait-placeholder.png", // Client will supply photo
   },
   about: {
-    number: "01",
     title: "ABOUT",
     paragraph: "Cybersecurity graduate (B.Tech in Cybersecurity) with a combined foundation in defensive monitoring, offensive security testing, and security fundamentals. Experienced in vulnerability assessment and web and network testing, and building SOC skills in log analysis and alert investigation on SIEM platforms. Known for a risk-focused approach, clear documentation, and strong analytical thinking.",
     focusTags: ["SOC OPERATIONS", "VAPT", "GRC"],
   },
   experience: {
-    number: "02",
     title: "EXPERIENCE",
     items: [
       {
@@ -48,7 +45,6 @@ export const content = {
     ],
   },
   projects: {
-    number: "03",
     title: "PROJECTS",
     items: [
       {
@@ -73,7 +69,6 @@ export const content = {
     ],
   },
   skills: {
-    number: "04",
     title: "SKILLS",
     groups: [
       {
@@ -91,7 +86,6 @@ export const content = {
     ],
   },
   education: {
-    number: "05",
     title: "EDUCATION",
     items: [
       {
@@ -104,7 +98,6 @@ export const content = {
     ],
   },
   certifications: {
-    number: "06",
     title: "CERTIFICATIONS",
     items: [
       "ISO/IEC 27001:2022 Information Security Associate (SkillFront)",
@@ -115,7 +108,6 @@ export const content = {
     ],
   },
   contact: {
-    number: "07",
     title: "LET'S WORK TOGETHER",
     tagline: "Open to security roles, SOC monitoring, VAPT engagements, and GRC work.",
     email: "sujalbakuli14@gmail.com",
@@ -124,6 +116,6 @@ export const content = {
     location: "Kolkata, West Bengal",
   },
   footer: {
-    copyright: "© 2026 Sujal Bakuli",
+    copyright: "© 2026 Sujal Bakuli — Cybersecurity, Kolkata",
   },
 };
