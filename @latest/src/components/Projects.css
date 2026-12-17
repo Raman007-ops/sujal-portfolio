@@ -3,102 +3,72 @@
   border-top: 1px solid var(--border-color);
 }
 
-.projects-header-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.section-header {
   margin-bottom: 3rem;
 }
 
-.projects-header-tag {
-  font-size: 12px;
-  color: var(--text-secondary);
-  display: none;
+.section-divider {
+  width: 4rem;
+  height: 1px;
+  background-color: var(--border-color);
+  margin-bottom: 1rem;
 }
 
-@media (min-width: 768px) {
-  .projects-header-tag {
-    display: block;
-  }
+.section-title {
+  font-size: 2.5rem;
+  color: var(--text-primary);
+  font-family: 'Cinzel', 'Basketball', 'Hoshiko Satsuki', 'Anton', sans-serif;
+  font-weight: normal;
+  letter-spacing: -0.02em;
 }
 
-.projects-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-}
-
-@media (min-width: 768px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.project-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  padding: 2rem;
+.projects-index {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transition: border-color 0.2s ease;
+  gap: 3rem;
 }
 
-.project-card:hover {
-  border-color: var(--accent-red);
+.project-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border-color);
 }
 
-.project-card-top {
+.project-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.project-row-title {
+  font-size: 2rem;
+  color: var(--text-primary);
+  font-family: 'Cinzel', 'Basketball', 'Hoshiko Satsuki', 'Anton', sans-serif;
+  font-weight: normal;
+  letter-spacing: -0.02em;
+}
+
+.project-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.5rem;
-}
-
-.project-card-id {
-  font-size: 1.5rem;
-  color: var(--accent-red);
-  font-weight: bold;
-}
-
-.project-card-badge {
-  font-size: 10px;
-  color: var(--text-secondary);
-  border: 1px solid var(--border-color);
-  padding: 0.25rem 0.5rem;
-}
-
-.project-card-title {
-  font-size: 1.5rem;
-  color: var(--text-primary);
-  margin-bottom: 1rem;
-  transition: color 0.2s ease;
-  font-family: 'Basketball', 'Hoshiko Satsuki', 'Anton', sans-serif;
-}
-
-.project-card:hover .project-card-title {
-  color: var(--accent-red);
-}
-
-.project-card-desc {
+  gap: 1rem;
   color: var(--text-secondary);
   font-size: 0.875rem;
-  line-height: 1.7;
-  margin-bottom: 1.5rem;
 }
 
 .project-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 2rem;
 }
 
 .project-tag {
-  border: 1px solid var(--border-color);
-  padding: 0.25rem 0.625rem;
   font-size: 11px;
   color: var(--text-secondary);
+  background-color: transparent;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border-color);
   transition: all 0.2s ease;
 }
 
@@ -107,23 +77,55 @@
   color: var(--accent-red);
 }
 
-.project-links {
+.project-year {
+  margin-left: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.project-actions {
+  margin-top: 1rem;
   display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  border-top: 1px solid var(--border-color);
-  padding-top: 1rem;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .project-link {
   font-size: 12px;
   color: var(--text-primary);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  text-decoration: underline;
+  text-decoration-color: var(--border-color);
+  text-decoration-thickness: 1px;
   transition: color 0.2s ease;
 }
 
 .project-link:hover {
   color: var(--accent-red);
+}
+
+@media (min-width: 768px) {
+  .projects-index {
+    flex-direction: row;
+    gap: 4rem;
+  }
+
+  .project-row {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .project-row:last-child {
+    padding-bottom: 1rem;
+  }
+
+  .project-row-title {
+    font-size: 2.25rem;
+  }
+
+  .project-actions {
+    margin-top: 0;
+    flex: 1;
+  }
 }

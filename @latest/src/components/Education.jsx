@@ -1,6 +1,5 @@
 import React from 'react';
 import { content } from '../data/content';
-import SpecularButton from '../component/SpecularButton';
 import ScrollReveal from '../component/ScrollReveal';
 import './Education.css';
 
@@ -25,10 +24,10 @@ const Education = () => {
             <h2 className="font-display section-title">{education.title}</h2>
           </div>
 
-          <div className="education-card">
+          <div className="edu-block">
             {education.items.map((edu, idx) => (
               <div key={idx} className="edu-item">
-                <div className="edu-info">
+                <div>
                   <span className="font-mono-tech edu-school">{edu.school}</span>
                   <h3 className="font-display edu-degree">{edu.degree}</h3>
                   <p className="edu-focus">
@@ -43,18 +42,6 @@ const Education = () => {
                 </div>
               </div>
             ))}
-            <SpecularButton
-              size="sm"
-              tint="#D2191F"
-              tintOpacity={0.04}
-              textColor="#FFFFFF"
-              lineColor="#D2191F"
-              baseColor="#525252"
-              intensity={1}
-              style={{ marginTop: '2rem', alignSelf: 'center' }}
-            >
-              Learn More
-            </SpecularButton>
           </div>
         </div>
       </section>
