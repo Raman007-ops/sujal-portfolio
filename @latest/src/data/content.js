@@ -100,11 +100,48 @@ export const content = {
   certifications: {
     title: "CERTIFICATIONS",
     items: [
-      "ISO/IEC 27001:2022 Information Security Associate (SkillFront)",
-      "Palo Alto Networks Cybersecurity Foundation",
-      "Network Defense Essentials (NDE)",
-      "Foundations of Cybersecurity",
-      "Introduction to Cybersecurity Tools and Cyberattacks",
+      {
+        title: "ISO/IEC 27001:2022 Information Security Associate (SkillFront)",
+        issuer: "SkillFront",
+        date: "June 2022",
+        file: null, // No matching file - will remain plain text
+      },
+      {
+        title: "Palo Alto Networks Cybersecurity Foundation",
+        issuer: "Palo Alto Networks",
+        date: "June 4, 2025",
+        file: "/src/assets/certificates/Coursera MCROX0VZ80UD.pdf",
+      },
+      {
+        title: "Network Defense Essentials (NDE)",
+        issuer: "EC-Council",
+        date: "June 10, 2025",
+        file: "/src/assets/certificates/Coursera QCL4TA4CF3UD.pdf",
+      },
+      {
+        title: "Foundations of Cybersecurity",
+        issuer: "SkillFront",
+        date: "June 2022",
+        file: null, // No matching file - will remain plain text
+      },
+      {
+        title: "Introduction to Cybersecurity Tools and Cyberattacks",
+        issuer: "IBM",
+        date: "May 21, 2025",
+        file: "/src/assets/certificates/Coursera UQRFT1CUBLZT.pdf",
+      },
+      {
+        title: "Assets, Threats, and Vulnerabilities",
+        issuer: "Google",
+        date: "June 27, 2025",
+        file: "/src/assets/certificates/Coursera Z73DSE1VQ5LU.pdf",
+      },
+      {
+        title: "Provisional Degree Certificate",
+        issuer: "Sister Nivedita University",
+        date: "June 21, 2026",
+        file: "/src/assets/certificates/download.pdf",
+      },
     ],
   },
   contact: {
