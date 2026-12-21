@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { content } from '../data/content';
 import ShapeGrid from '../component/ShapeGrid.jsx';
 import './Hero.css';
@@ -30,7 +30,7 @@ const Hero = () => {
 
       {/* Portrait Slot */}
       <div className="hero-portrait-slot">
-        <img src="/src/assets/Hero.jpg" alt="Sujal Bakuli" className="hero-portrait-img" />
+        <img src="/src/assets/images/Hero.jpeg" alt="Sujal Bakuli" className="hero-portrait-img" />
       </div>
 
       {/* Corner Specs */}
