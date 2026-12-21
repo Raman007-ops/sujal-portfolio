@@ -162,6 +162,10 @@
   cursor: not-allowed;
 }
 
+.spam-trap {
+  display: none;
+}
+
 .spinner {
   animation: spin 1s linear infinite;
   display: inline-block;

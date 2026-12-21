@@ -1,9 +1,12 @@
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import { content } from '../data/content';
 import SpecularButton from '../component/SpecularButton';
 import { Mail, Phone, Globe, AlertCircle, CheckCircle } from 'lucide-react';
 import ScrollReveal from '../component/ScrollReveal';
 import './Contact.css';
+
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
 const Contact = () => {
   const { contact } = content;
@@ -50,10 +53,28 @@ const Contact = () => {
     setSubmitStatus(null);
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1200));
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    } catch (err) {
+      const res = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          topic: formData.subject,
+          message: formData.message.trim(),
+          subject: "New message from Sujal's portfolio",
+          botcheck: '',
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSubmitStatus('success');
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      } else {
+        // keep what the visitor typed so they can retry
+        setSubmitStatus('error');
+      }
+    } catch {
       setSubmitStatus('error');
     } finally {
       setSubmitting(false);
@@ -108,7 +129,7 @@ const Contact = () => {
             {/* Contact Form */}
             <div className="contact-form-wrapper">
               {submitStatus === 'success' ? (
-                <div className="success-state">
+                <div className="success-state" role="status" aria-live="polite">
                   <CheckCircle size={48} className="success-icon" />
                   <h3 className="font-display success-title">Message Sent</h3>
                   <p className="success-desc">
@@ -124,7 +145,7 @@ const Contact = () => {
               ) : (
                 <form onSubmit={handleSubmit} className="form-container">
                   {submitStatus === 'error' && (
-                    <div className="error-alert">
+                    <div className="error-alert" role="alert">
                       <AlertCircle size={20} className="error-alert-icon" />
                       <div>
                         <h4 className="error-alert-title">Submission failed</h4>
@@ -221,12 +242,19 @@ const Contact = () => {
                     {submitting ? (
                       <>
                         <span className="spinner">⟳</span>
-                        Sending...
+                        Sending…
                       </>
                     ) : (
                       'Send Message'
                     )}
                   </button>
+                  <input
+                    type="checkbox"
+                    name="botcheck"
+                    className="spam-trap"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                  />
                   <SpecularButton
                     size="sm"
                     tint="#D2191F"
