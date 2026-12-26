@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers static-assets config — do NOT deploy the repo root or src/.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sujal-portfolio",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS"
+  }
+}
