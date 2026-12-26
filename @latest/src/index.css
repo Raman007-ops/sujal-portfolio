@@ -14,28 +14,28 @@
 @font-face {
   font-family: 'Hoshiko Satsuki';
   font-display: swap;
-  src: url('../assets/fonts/Hoshiko Satsuki.ttf') format('truetype');
+  src: url('./assets/fonts/Hoshiko Satsuki.ttf') format('truetype');
   font-weight: 600;
 }
 
 @font-face {
   font-family: 'Basketball';
   font-display: swap;
-  src: url('../assets/fonts/Basketball.otf') format('opentype');
+  src: url('./assets/fonts/Basketball.otf') format('opentype');
   font-weight: 400;
 }
 
 @font-face {
   font-family: 'Cinzel';
   font-display: swap;
-  src: url('../assets/fonts/Cinzel-Regular.otf') format('opentype');
+  src: url('./assets/fonts/Cinzel-Regular.otf') format('opentype');
   font-weight: 400;
 }
 
 @font-face {
   font-family: 'Cinzel';
   font-display: swap;
-  src: url('../assets/fonts/Cinzel-Bold.otf') format('opentype');
+  src: url('./assets/fonts/Cinzel-Bold.otf') format('opentype');
   font-weight: 700;
 }
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import { content } from '../data/content';
 import { Globe, Mail } from 'lucide-react';
 import './Footer.css';

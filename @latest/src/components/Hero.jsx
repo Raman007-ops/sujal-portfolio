@@ -1,6 +1,7 @@
 
 import { content } from '../data/content';
 import ShapeGrid from '../component/ShapeGrid.jsx';
+import heroPortrait from '../assets/images/Hero.jpeg';
 import './Hero.css';
 
 const Hero = () => {
@@ -30,7 +31,7 @@ const Hero = () => {
 
       {/* Portrait Slot */}
       <div className="hero-portrait-slot">
-        <img src="/src/assets/images/Hero.jpeg" alt="Sujal Bakuli" className="hero-portrait-img" />
+        <img src={heroPortrait} alt="Sujal Bakuli" className="hero-portrait-img" width="1447" height="1087" fetchPriority="high" />
       </div>
 
       {/* Corner Specs */}
@@ -40,11 +41,11 @@ const Hero = () => {
       </div>
       <div className="corner-spec top-right">
         <span className="spec-label">Location</span>
-        <span className="spec-value">[TODO: confirm] city, india</span>
+        <span className="spec-value">{hero.location}</span>
       </div>
       <div className="corner-spec bottom-left">
         <span className="spec-label">Status</span>
-        <span className="spec-value">[TODO: confirm] availability</span>
+        <span className="spec-value">{content.header.availability}</span>
       </div>
       <div className="corner-spec bottom-right">
         <span className="spec-label">Contact</span>

@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects — https://developers.cloudflare.com/pages/platform/deployment-config-file/#_redirects
+# Any URL that doesn't match a real file serves 404.html with a proper 404 status.
+/*    /404.html   404

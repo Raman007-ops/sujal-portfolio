@@ -1,6 +1,4 @@
-import React from 'react';
 import { content } from '../data/content';
-import SpecularButton from '../component/SpecularButton';
 import './Projects.css';
 
 const Projects = () => {
@@ -15,7 +13,7 @@ const Projects = () => {
         </div>
 
         <div className="projects-index">
-          {projects.items.map((project, idx) => (
+          {projects.items.map((project) => (
             <div key={project.id} className="project-row">
               <div className="project-info">
                 <h3 className="font-display project-row-title">
@@ -40,17 +38,17 @@ const Projects = () => {
               </div>
 
               <div className="project-actions">
-                {project.links.github && (
+                {project.links.github && project.links.github !== '#' && (
                   <a href={project.links.github} className="font-mono-tech project-link">
                     GitHub
                   </a>
                 )}
-                {project.links.demo && (
+                {project.links.demo && project.links.demo !== '#' && (
                   <a href={project.links.demo} className="font-mono-tech project-link">
                     Live Demo
                   </a>
                 )}
-                {project.links.writeup && (
+                {project.links.writeup && project.links.writeup !== '#' && (
                   <a href={project.links.writeup} className="font-mono-tech project-link">
                     Writeup
                   </a>

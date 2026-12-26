@@ -1,3 +1,9 @@
+import certMCROX0VZ80UD from '../assets/certificates/Coursera MCROX0VZ80UD.pdf';
+import certQCL4TA4CF3UD from '../assets/certificates/Coursera QCL4TA4CF3UD.pdf';
+import certUQRFT1CUBLZT from '../assets/certificates/Coursera UQRFT1CUBLZT.pdf';
+import certZ73DSE1VQ5LU from '../assets/certificates/Coursera Z73DSE1VQ5LU.pdf';
+import downloadPdf from '../assets/certificates/download.pdf';
+
 export const content = {
   header: {
     logo: "SB",
@@ -9,20 +15,15 @@ export const content = {
       { name: "Certifications", href: "#certifications" },
       { name: "Contact", href: "#contact" },
     ],
-    availability: "Available for opportunities — June 2026",
+    availability: "Available for full-time roles & internships",
   },
   hero: {
     name: "SUJAL BAKULI",
     subtitle: "SOC Monitoring, VAPT, GRC",
     intro: "Cybersecurity graduate with a foundation in defensive monitoring, offensive security testing, and security governance.",
-    buttons: {
-      primary: { text: "View Projects", href: "#projects" },
-      secondary: { text: "Download CV", href: "/cv/Sujal_Bakuli_CV.pdf" },
-    },
     location: "Kolkata, West Bengal, India",
     email: "sujalbakuli14@gmail.com",
     phone: "+91 9123348126",
-    portraitPlaceholder: "/src/assets/portrait-placeholder.png", // Client will supply photo
   },
   about: {
     title: "ABOUT",
@@ -110,13 +111,13 @@ export const content = {
         title: "Palo Alto Networks Cybersecurity Foundation",
         issuer: "Palo Alto Networks",
         date: "June 4, 2025",
-        file: "/src/assets/certificates/Coursera MCROX0VZ80UD.pdf",
+        file: certMCROX0VZ80UD,
       },
       {
         title: "Network Defense Essentials (NDE)",
         issuer: "EC-Council",
         date: "June 10, 2025",
-        file: "/src/assets/certificates/Coursera QCL4TA4CF3UD.pdf",
+        file: certQCL4TA4CF3UD,
       },
       {
         title: "Foundations of Cybersecurity",
@@ -128,19 +129,19 @@ export const content = {
         title: "Introduction to Cybersecurity Tools and Cyberattacks",
         issuer: "IBM",
         date: "May 21, 2025",
-        file: "/src/assets/certificates/Coursera UQRFT1CUBLZT.pdf",
+        file: certUQRFT1CUBLZT,
       },
       {
         title: "Assets, Threats, and Vulnerabilities",
         issuer: "Google",
         date: "June 27, 2025",
-        file: "/src/assets/certificates/Coursera Z73DSE1VQ5LU.pdf",
+        file: certZ73DSE1VQ5LU,
       },
       {
         title: "Provisional Degree Certificate",
         issuer: "Sister Nivedita University",
         date: "June 21, 2026",
-        file: "/src/assets/certificates/download.pdf",
+        file: downloadPdf,
       },
     ],
   },

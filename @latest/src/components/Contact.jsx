@@ -1,6 +1,5 @@
-import  { useState } from 'react';
+import { useState } from 'react';
 import { content } from '../data/content';
-import SpecularButton from '../component/SpecularButton';
 import { Mail, Phone, Globe, AlertCircle, CheckCircle } from 'lucide-react';
 import ScrollReveal from '../component/ScrollReveal';
 import './Contact.css';
@@ -255,19 +254,6 @@ const Contact = () => {
                     tabIndex={-1}
                     aria-hidden="true"
                   />
-                  <SpecularButton
-                    size="sm"
-                    tint="#D2191F"
-                    tintOpacity={0.04}
-                    textColor="#FFFFFF"
-                    lineColor="#D2191F"
-                    baseColor="#525252"
-                    intensity={1}
-                    onClick={() => window.location.hash = '#contact'}
-                    style={{ marginTop: '1.5rem', width: 'auto' }}
-                  >
-                    Connect on LinkedIn
-                  </SpecularButton>
                 </form>
               )}
             </div>

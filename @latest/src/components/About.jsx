@@ -1,4 +1,3 @@
-import React from 'react';
 import { content } from '../data/content';
 import ScrollReveal from '../component/ScrollReveal';
 import './About.css';

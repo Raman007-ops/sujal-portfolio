@@ -1,6 +1,6 @@
 'use client';
 
-import { Children, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Children, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -109,15 +109,17 @@ const ScrollReveal = ({
     );
   }, [text, splitBy]);
 
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const initializedRef = useRef(false);
 
   useIsomorphicLayoutEffect(() => {
     const el = containerRef.current;
     const textEl = textRef.current;
-    if (!el || !textEl) return;
-    if (scrollContainerRef && !scrollContainerRef.current) return;
+    if (!el || !textEl || initializedRef.current) return undefined;
+    initializedRef.current = true;
+    if (scrollContainerRef && !scrollContainerRef.current) {
+      initializedRef.current = false;
+      return undefined;
+    }
 
     const scroller = scrollContainerRef?.current || window;
     const wrappers = Array.from(el.querySelectorAll('.scroll-reveal-word'));
@@ -271,7 +273,6 @@ const ScrollReveal = ({
 
     return () => mm.revert();
   }, [
-    mounted,
     scrollContainerRef,
     text,
     splitBy,
@@ -291,7 +292,7 @@ const ScrollReveal = ({
   ]);
 
   return (
-    <Component ref={containerRef} className={`scroll-reveal ${containerClassName}`} aria-label={text ?? undefined}>
+    <Component ref={containerRef} className={`scroll-reveal ${containerClassName}`}>
       <span
         ref={textRef}
         className={`scroll-reveal-text ${textClassName}`}

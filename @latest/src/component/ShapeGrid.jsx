@@ -284,7 +284,8 @@ export default function ShapeGrid({
   const engineRef = useRef(null);
   const settingsRef = useRef(null);
 
-  settingsRef.current = {
+  useEffect(() => {
+    const s = {
     shape: SHAPES.includes(shape) ? shape : 'square',
     cellSize: Math.max(8, cellSize),
     lineWidth: Math.max(0.25, lineWidth),
@@ -304,9 +305,14 @@ export default function ShapeGrid({
     twinkle: clamp(twinkle, 0, 1),
     clickCascade,
     intro,
-    paused,
-    dpr
-  };
+      paused,
+      dpr
+    };
+    settingsRef.current = s;
+  }, [
+    shape, cellSize, lineWidth, direction, speed, lineColor, hoverColor, hoverFillColor,
+    fillOpacity, rainbow, tiltX, tiltY, radius, trail, glow, twinkle, clickCascade, intro, paused, dpr
+  ]);
 
   useEffect(() => {
     const container = containerRef.current;
