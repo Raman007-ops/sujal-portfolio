@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "sources": ["../../../worker.js"],
+  "sourceRoot": "d:\\Raman\\frontend-projects\\sujal-portfolio\\client\\.wrangler\\tmp\\dev-jEZcNO",
+  "sourcesContent": ["// Serves built assets with security headers.\n// Cloudflare Workers static assets ignore _headers/_redirects files, so headers\n// must be injected here. not_found_handling = \"single-page-application\" in\n// wrangler.jsonc makes unknown routes serve index.html with a 200.\nexport const onRequest = (context, env) =>\n  context.next().then((response) => {\n    response.headers.set('X-Content-Type-Options', 'nosniff');\n    response.headers.set('X-Frame-Options', 'DENY');\n    response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');\n    response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');\n    if (response.headers.get('Content-Type')?.includes('text/html')) {\n      // Allows the contact form's fetch to api.web3forms.com.\n      response.headers.set(\n        'Content-Security-Policy',\n        \"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; frame-ancestors 'none'; base-uri 'self'\",\n      );\n    }\n    return response;\n  });\n"],
+  "mappings": ";;;;AAIO,IAAM,YAAY,wBAAC,SAAS,QACjC,QAAQ,KAAK,EAAE,KAAK,CAAC,aAAa;AAChC,WAAS,QAAQ,IAAI,0BAA0B,SAAS;AACxD,WAAS,QAAQ,IAAI,mBAAmB,MAAM;AAC9C,WAAS,QAAQ,IAAI,mBAAmB,iCAAiC;AACzE,WAAS,QAAQ,IAAI,sBAAsB,0CAA0C;AACrF,MAAI,SAAS,QAAQ,IAAI,cAAc,GAAG,SAAS,WAAW,GAAG;AAE/D,aAAS,QAAQ;AAAA,MACf;AAAA,MACA;AAAA,IACF;AAAA,EACF;AACA,SAAO;AACT,CAAC,GAdsB;",
+  "names": []
+}
